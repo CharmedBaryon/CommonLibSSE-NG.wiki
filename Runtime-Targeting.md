@@ -41,9 +41,11 @@ The `RELOCATION_ID(a_seAndVR, a_ae)` macro is an alias for `REL::RelocationID(a_
 `REL::RelocationID` can be passed directly as the ID argument to `REL::Relocation`.
 
 ```c++
-constexpr REL::RelocationID PopulateHitDataID(42832, 44001); // Represents ID 42832 for SE or VR, and 44001 for AE.
+constexpr auto PopulateHitDataID = RELOCATION_ID(42832, 44001); // Represents ID 42832 for SE or VR, and 44001 for AE.
 REL::Relocation<int32_t*(Actor*, char*)> PopulateHitData(PopulateHitDataID, 0x42); // At time `REL::Relocation` is constructed, resolves the ID to use.
 ```
+
+`RELOCATION_ID` is recommended over the direct use of `REL::RelocationID` when using the two-argument constructor, to preserve compatibility with powerof3's fork.
 
 ## `REL::VariantID`
 This ID type is similar to `REL::RelocationID`, except that the first argument in the constructor is always an SE-only ID, and the second is an AE ID. The required third argument is an explicit offset to be used with Skyrim VR. This class is primarily intended for cases where VR support is desired, but adding a VR ID to the VR address library database is specifically not desired, e.g. for the full list of generated RTTI and vtable offsets. It should not be generally used for primary functionality in your plugin -- instead use `REL::RelocationID` and submit a PR to the [vr_address_tools](https://github.com/alandtse/vr_address_tools) project to add the necessary ID and offset for VR.
