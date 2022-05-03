@@ -36,7 +36,7 @@ auto value2 = REL::Relocate("foo", "bar", "baz"); // value2 is "foo" on SE, "bar
 ## `REL::RelocationID` and `RELOCATION_ID`
 Represents an address library ID which can vary between Skyrim runtimes. This class is similar to `REL::ID`, but takes separate IDs for SE, AE, and VR, and determines the ID to use dynamically based on the runtime in current use. It can be constructed using two arguments, in which case the first argument is the ID to be used for SE and VR, and the second argument is the one to use for AE. If three arguments are used, the first ID is only used for SE and the third argument will be used for VR. Note that the VR address library uses the same IDs as the SE address library; the three-argument version is intended for cases where hooking in VR should target an entirely different function.
 
-The `RELOCATION_ID(a_seAndVR, a_ae)` macro is an alias for `REL::RelocationID(a_seAndVR, a_ae)`, and supports compatibility with the form used in powerof3's CommonLibSSE fork. Note that in that version, the result of the macro is a `REL::ID` but in CommonLibSSE NG it returns a `REL::RelocationID`, which is a different class.
+The `RELOCATION_ID(a_seAndVR, a_ae)` macro is an alias for `REL::RelocationID(a_seAndVR, a_ae)`, and supports compatibility with the form used in powerof3's CommonLibSSE fork. Note that in that version, the result of the macro is a `REL::ID` but in CommonLibSSE NG it returns a `REL::RelocationID`, which is a different class, albeit API-compatible with `REL::ID` (therefore to maximize compatibility of your code with that fork, use `auto` typing when saving the result to a variable).
 
 `REL::RelocationID` can be passed directly as the ID argument to `REL::Relocation`.
 
