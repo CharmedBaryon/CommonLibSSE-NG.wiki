@@ -72,9 +72,14 @@ A function which access a member variable or other member data of a class which 
 `REL::RelocateMember` takes its `this` pointer as a first argument, followed by an offset to use within the class object for SE and AE as the second argument, and an offset for VR as the third argument. The template parameter determines the type the reference is interpreted as. The result is a reference to the member.
 
 ```c++
-[[nodiscard]] RE::NiPoint3 GetPosition() noexcept
+[[nodiscard]] RE::NiPoint3& GetPosition() noexcept
 {
     return REL::RelocateMember<RE::NiPoint3>(this, 0x18, 0x20); // Position member is located at offset 0x18 in the class on SE/AE, 0x20 in VR.
+}
+
+[[nodiscard]] const RE::NiPoint3& GetPosition() const noexcept
+{
+    return REL::RelocateMember<RE::NiPoint3>(this, 0x18, 0x20);
 }
 ```
 
