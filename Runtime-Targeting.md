@@ -47,8 +47,8 @@ The following vcpkg ports are provided for selective runtime builds:
 * `commonlibsse-ng-flatrim`: AE and SE, but not VR.
 
 # Tools for Multi-Runtime Support
-## `REL::Module::IsAE`, `REL::Module::IsSE`, `REL::Module::IsVR`
-These functions allow checking if the current runtime module AE, SE, or VR. These functions are generally `inline` but may be `constexpr` on selective runtime builds, when the query can be determined at compile time.
+## `REL::Module::IsAE`, `REL::Module::IsSE`, `REL::Module::IsVR`, `REL::Module::GetRuntime()`
+These functions allow checking if the current runtime module AE, SE, or VR. These functions are generally `inline` but may be `constexpr` on selective runtime builds, when the query can be determined at compile time. The `GetRuntime()` call returns an enum of type `REL::Module::Runtime` representing, SE, AE, or VR.
 
 ## `REL::Relocate`
 The `REL::Relocate` function template takes two or three arguments of the same type, and returns the one which is intended for the currently in-use Skyrim runtime. If provided with two arguments, the first argument is the value to use for Skyrim SE and VR, and the second is to be used for AE. If three arguments are provided, the first argument is the value to use in SE, the second to be used with AE, and the third to be used in VR.
