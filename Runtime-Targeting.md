@@ -5,6 +5,33 @@ The largest difference caused by multi-targeting is found when enabling VR and S
 
 In general, classes and data not common to all runtimes is always available, despite it not always being present. For example, the `RE::PlayerCharacter` class always makes the VR data available via an accessor, `GetVRNodeData()`, which returns a pointer to a struct with the data. If the current runtime is not Skyrim VR, this accessor returns a `nullptr`. This behavior allows a plugin author to dynamically check for VR and add special handling for that case if found. Even classes specific to one runtime are always available (e.g. `RE::BSOpenVRControllerDevice` for VR controllers), but when using multi-targeting their member variables and even member functions cannot be directly invoked without proxy accessors or invokers that handle the non-VR case gracefully.
 
+## Multi-Runtime Plugin Structure
+Skyrim SE/VR and Skyrim AE versions of SKSE detect and load plugins differently. Skyrim SE/VR's SKSE will search for DLL files that have a `SKSEPlugin_Query` function, and execute that function, expecting to get a `true` result to determine that the DLL file is a valid plugin. The AE version will look for DLL files that declare a static, `consteval` `SKSEPlugin_Version` data structure with plugin metadata. All versions of SKSE will ignore the other's expected symbol, so a plugin must implement both of these to be portable. The recommended pattern implements `SKSEPlugin_Query` as a minimal function that populates the required metadata to match the `SKSEPlugin_Version` structure, and leaves all other functionality to `SKSEPlugin_Load`.
+
+```c++
+EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit auto SKSEPlugin_Version = []() noexcept {
+    SKSE::PluginVersionData v;
+    v.PluginName("PluginName");
+    v.PluginVersion({ 1, 0, 0, 0 });
+    v.UsesAddressLibrary(true);
+    return v;
+}();
+
+EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Query(const QueryInterface*, PluginInfo* pluginInfo) {
+    pluginInfo->name = SKSEPlugin_Version.pluginName;
+    pluginInfo->infoVersion = PluginInfo::kVersion;
+    pluginInfo->version = SKSEPlugin_Version.pluginVersion;
+    return true;
+}
+
+EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Load(const LoadInterface* skse) {
+    // Initialize SKSE, logging, etc.
+    return true;
+}
+```
+
+To avoid different loading behavior between SE and AE, actions like checking for loading in the Creation Kit editor, initializing logging, etc. that were often done in `SKSEPlugin_Query` in SE-era plugins should be done in `SKSEPlugin_Load`. A more advanced example can be found in the [CommonLibSSE Sample Plugin](https://gitlab.com/colorglass/commonlibsse-sample-plugin) project.
+
 # Selective Runtime Targeting
 To allow for direct access to more functionality (and more compatibility with other CommonLibSSE forks and the upstream), it is possible to build with a limited number of runtimes supported. There are three options that enable runtimes to be supported:
 
