@@ -1,4 +1,4 @@
-![stability-stable](https://img.shields.io/badge/stability-stable-green.svg)
+![stability-stable](https://img.shields.io/static/v1?label=Stability&message=Stable&color=dimgreen&style=flat)
 
 # Clang Setup
 To compile CommonLibSSE NG with Clang, an LLVM install with `clang-cl.exe` must be available in the path.
