@@ -1,3 +1,5 @@
+[![stable](http://badges.github.io/stability-badges/dist/stable.svg)](http://github.com/badges/stability-badges)
+
 # Clang Setup
 To compile CommonLibSSE NG with Clang, an LLVM install with `clang-cl.exe` must be available in the path.
 
