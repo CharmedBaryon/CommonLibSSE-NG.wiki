@@ -1,4 +1,4 @@
-![experimental](http://badges.github.io/stability-badges/dist/experimental.svg)
+![stability-experimental](https://img.shields.io/badge/stability-experimental-orange.svg)
 
 # Running Without Skyrim
 Historically, CommonLibSSE projects have had some difficulty running outside of a Skyrim process, due to the ease with which it is possible to trigger loading (or attempting to load) the Skyrim executable module to handle Address Library IDs and memory offsets. Projects which want to be able to run without a Skyrim process should be careful to avoid resolving `REL::ID`, `REL::Offset`, or other similar classes to an address. This includes avoiding the instantiation of any `REL::Relocation`. A good practice is to avoid static declarations at the namespace or class level, and instead access any of these through functions.
