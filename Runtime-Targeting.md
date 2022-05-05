@@ -1,4 +1,4 @@
-![stable](http://badges.github.io/stability-badges/dist/unstable.svg)
+![stability-stable](https://img.shields.io/badge/stability-stable-green.svg)
 
 (*Note: Support for VR and one or more non-VR runtimes in a single build is currently considered experimental. Single-runtime builds and "flatrim"-only builds are considered stable.*)
 
