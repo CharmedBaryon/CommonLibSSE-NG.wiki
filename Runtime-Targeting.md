@@ -1,5 +1,8 @@
-# Multiple Runtime Targeting
+![stable](http://badges.github.io/stability-badges/dist/unstable.svg)
+
 (*Note: Support for VR and one or more non-VR runtimes in a single build is currently considered experimental. Single-runtime builds and "flatrim"-only builds are considered stable.*)
+
+# Multiple Runtime Targeting
 
 This fork of CommonLibSSE can target multiple Skyrim runtimes with a single build, allowing for a single DLL to work in Skyrim SE, AE, and even VR. Multitargeting for all runtimes is the default behavior. When targeting multiple runtimes certain functionality may become inaccessible or only indirectly accessible. This is because there are some fundamental ABI incompatibilities between SE/AE and VR in particular. In much fewer cases, there may be differences between AE and SE (a tiny number of offsets remain which are not found in AE).
 
