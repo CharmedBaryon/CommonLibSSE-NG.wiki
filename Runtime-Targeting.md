@@ -1,6 +1,8 @@
-![stability-beta](https://img.shields.io/static/v1?label=Stability&message=Beta&color=yellow&style=flat)
-
-(*Note: Support for VR and one or more non-VR runtimes in a single build is currently considered beta. Single-runtime builds and "flatrim"-only builds are considered stable.*)
+| Runtime Targets                      | Stability                                                                                                    |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| <sup><sub>Non-VR Only</sub></sup>    | ![stability-beta](https://img.shields.io/static/v1?label=Stability&message=Stable&color=dimgreen&style=flat) |
+| <sup><sub>VR Only</sub></sup>        | ![stability-beta](https://img.shields.io/static/v1?label=Stability&message=Stable&color=dimgreen&style=flat) |
+| <sup><sub>VR and Non-VR </sub></sup> | ![stability-beta](https://img.shields.io/static/v1?label=Stability&message=Beta&color=yellow&style=flat)     |
 
 # Multiple Runtime Targeting
 
