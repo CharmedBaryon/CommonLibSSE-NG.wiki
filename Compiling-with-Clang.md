@@ -1,4 +1,4 @@
-![stability-stable](https://img.shields.io/static/v1?label=Stability&message=Stable&color=dimgreen&style=flat)
+![stability-stable](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat)
 
 # Clang Setup
 To compile CommonLibSSE NG with Clang, an LLVM install with `clang-cl.exe` must be available in the path.
@@ -26,4 +26,4 @@ There are several things to keep in mind when building with Clang compared to MS
 
 * Clang has limited support for `consteval`. It is possible to enable some `consteval` dependent features by forcibly defining `__cpp_consteval`, but it still has some issues with running `consteval` functions in an immediate context. Of particular note is that this limits the use of `std::source_location`; CommonLibSSE NG has defined `SKSE::stl::source_location` that works as an alias for `std::source_location` on MSVC and has a compatible implementation on Clang which uses `constexpr` instead of `consteval` to avoid this issue.
 * A bug in Clang causes it to incorrectly warn on classes that inherit from multiple parent template classes of type `BSTEventSink<T>`. This requires `-Wno-delete-non-abstract-non-virtual-dtor` passed to the compiler to ignore. If using CommonLibSSE NG via the Color-Glass vcpkg repository, this will be handled automatically in your project.
-* You may need to add `#undef cdecl` in your precompiled header file to avoid an error during CMake configuration. This seems to be needed when using a separately-installed Clang, rather than the version installed via Visual Studio Installer.
+* You may need to add `#undef cdecl` to avoid an error during CMake configuration. This seems to be needed when using a separately-installed Clang, rather than the version installed via Visual Studio Installer. This fix is included in the `PCH.h` file in CommonLibSSE NG, but if you include a Windows header after the inclusion of CommonLibSSE NG then you may need this as well.
