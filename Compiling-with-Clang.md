@@ -3,6 +3,8 @@
 # Clang Setup
 To compile CommonLibSSE NG with Clang, an LLVM install with `clang-cl.exe` must be available in the path.
 
+***Note: Currently due to an issue in SKSE's lookup of exports from DLLs, it is not possible to load a plugin linked with LLVM's `lld-link.exe`; therefore while LLVM can be used to compile an SKSE plugin, Visual Studio must be used to link it. Workarounds are currently being investigated.***
+
 ## Via Visual Studio
 The simplest way to do this is to install LLVM/Clang through the Visual Studio Installer. In the installer, select Modify on your Visual Studio install. Then go to the "Individual components" tab. In this tab, you should enable the following two items:
 
@@ -27,4 +29,4 @@ There are several things to keep in mind when building with Clang compared to MS
 * Clang has limited support for `consteval`. It is possible to enable some `consteval` dependent features by forcibly defining `__cpp_consteval`, but it still has some issues with running `consteval` functions in an immediate context. Of particular note is that this limits the use of `std::source_location`; CommonLibSSE NG has defined `SKSE::stl::source_location` that works as an alias for `std::source_location` on MSVC and has a compatible implementation on Clang which uses `constexpr` instead of `consteval` to avoid this issue.
 * A bug in Clang causes it to incorrectly warn on classes that inherit from multiple parent template classes of type `BSTEventSink<T>`. This requires `-Wno-delete-non-abstract-non-virtual-dtor` passed to the compiler to ignore. If using CommonLibSSE NG via the Color-Glass vcpkg repository, this will be handled automatically in your project.
 * You may need to add `#undef cdecl` to avoid an error during CMake configuration. This seems to be needed when using a separately-installed Clang, rather than the version installed via Visual Studio Installer. This fix is included in the `PCH.h` file in CommonLibSSE NG, but if you include a Windows header after the inclusion of CommonLibSSE NG then you may need this as well.
-* Linkage should be done with Microsoft's `link.exe` and not LLVM's `lld-link.exe`. This is due to SKSE not finding the correct DLL exports when an unnamed export is included in the export address table; the LLVM linker always produces an unnamed null entry for ordinal 0.
+* **Linkage should be done with Microsoft's `link.exe` and not LLVM's `lld-link.exe`. This is due to SKSE not finding the correct DLL exports when an unnamed export is included in the export address table; the LLVM linker always produces an unnamed null entry for ordinal 0.**
