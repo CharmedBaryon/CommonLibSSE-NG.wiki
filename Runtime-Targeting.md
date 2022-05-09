@@ -152,5 +152,8 @@ These macros function similarly to `SKYRIM_REL` and `SKYRIM_REL_CONSTEXPR` menti
 ## `SKYRIM_REL_VR_VIRTUAL`
 This macro resolves to `virtual` when the build supports only VR, or only non-VR runtimes (i.e. if `SKYRIM_CROSS_VR` is undefined), or to an empty string otherwise. This allows for virtual function declarations to easily be converted to non-virtual function declarations when supporting cross-VR runtimes, so that they can be replaced with a non-virtual implementation using `REL::RelocateVirtual` calls.
 
+## `HAS_SKYRIM_MULTI_TARGETING`
+A macro which is always set by CommonLibSSE NG. This macro can be used to detect when building against the NG fork or a compatible downstream that supports the classes, functions, and macros above. An example use case is Fully Dynamic Game Engine's Trueflame component's higher-level hooking primitives, where `FunctionHook`, `CallHook`, and `BranchHook` classes come with support for `REL::RelocationID` and the other similar classes if-and-only-if it is being used in a project with CommonLibSSE NG, but omits those constructors when used with a CommonLibSSE fork that does not have those types.
+
 # Current Limitations
 Currently, there is full coverage of all (known) VR and non-VR functionality in a combined runtime build, with the exception of the `RE::PlayerCharacter` class. This class has major differences in VR and has not been reverse engineered in VR to the extent it has in non-VR runtimes. Therefore, mods which depend on member variables of this class should remain on a "flatrim" build (indeed, since the members are not RE'ed on VR, even doing a separate VR build is currently not an option, until reverse engineering on this class advances).
