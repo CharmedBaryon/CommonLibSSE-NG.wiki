@@ -26,3 +26,5 @@ Calls to `REL::Module::initialize()` can be done multiple times, which will rein
 
 # Limitations of Unit Testing
 Certain functions or data from Skyrim that would be accessed through the relocation system may be accessible, but this will be limited. Actual interaction with the Skyrim executable should be considered a form of integration testing rather than unit testing. No state in Skyrim that comes from starting the engine, or loading game data, will be available.
+
+Due to runtime optimizations made when using selective runtime targeting, `REL::Module` should not be mocked or injected for a runtime that CommonLibSSE NG is not compiled to support. Therefore it works best when run with support for multi-targeting all runtimes.
