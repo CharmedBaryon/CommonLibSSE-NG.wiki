@@ -97,7 +97,7 @@ Similar to `REL::Offset`, but with different offsets for SE, AE, and VR. This cl
 This class can be passed directly to `REL::Relocation` in place of the regular `REL::Offset`, both when used as the sole argument or when used as the second argument following an ID.
 
 ```c++
-REL::Relocation<int(int)> CallGetSystemMetrics(REL::RelocationID(36547, 35548), REL::VariantOffset(0xA9, 0x8A));
+REL::Relocation<int(int)> CallGetSystemMetrics(REL::RelocationID(35548, 36547), REL::VariantOffset(0x8A, 0xA9, 0x9C));
 ```
 
 ## `REL::RelocateMember`
