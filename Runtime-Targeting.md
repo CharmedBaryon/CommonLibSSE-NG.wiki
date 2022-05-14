@@ -94,7 +94,7 @@ constexpr REL::VariantID RTTI_IFormFactory(684588, 392214, 0x1ed6cf8);
 ## `REL::VariantOffset`
 Similar to `REL::Offset`, but with different offsets for SE, AE, and VR. This class is constructed with three arguments representing those three offsets. The first argument is the SE offset, the second is the AE offset, and the third is the VR offset. The correct offset is determined at the time the offset value is requested from the object.
 
-This class can be passed directly to `REL::Relocation` in place of the regular `REL::Offset`, both when used as the sole argument or when used as the second argument following an ID.
+This class can be passed directly to `REL::Relocation` in place of the regular `REL::Offset`, both when used as the sole argument or when used as the second argument following an ID. If passed as the first and only argument, the `REL::Relocation` uses the address of the offset amount relative to the base memory address of the Skyrim module (same as when passing `REL::Offset`, but with dynamic selection of the runtime's offset value). If passed as the second argument, along with an ID for the first argument, the address the `REL::Relocation` uses is the offset relative to the memory address represented by the ID.
 
 ```c++
 REL::Relocation<int(int)> CallGetSystemMetrics(REL::RelocationID(35548, 36547), REL::VariantOffset(0x8A, 0xA9, 0x9C));
