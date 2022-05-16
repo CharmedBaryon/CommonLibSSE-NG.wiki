@@ -55,16 +55,43 @@ For the next step we will convert to CommonLibSSE NG, with only minimal to no mu
 In CommonLibSSE's upstream, as well as powerof3's fork built for AE, you can make your plugin detectable by SKSE for AE with a declaration such as the following:
 
 ```c++
+EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit auto SKSEPlugin_Version = []() noexcept {
+    SKSE::PluginVersionData v;
+    v.PluginName("MyPluginName");
+    v.PluginVersion({ 1, 0, 0, 0 });
+    v.UsesAddressLibrary(true);
+    return v;
+}();
 ```
 
-In powerof3's CommonLibSSE for SE, and CommonLibVR, we instead use:
+In powerof3's CommonLibSSE for SE, and CommonLibVR, we instead use something like:
 
 ```c++
+EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Query(const QueryInterface*, PluginInfo* pluginInfo) {
+    pluginInfo->name = "MyPluginName";
+    pluginInfo->infoVersion = PluginInfo::kVersion;
+    pluginInfo->version = REL::Version{1, 0, 0, 0}.pack();
+    return true;
+}
 ```
 
 With CommonLibSSE NG, we can support all use cases, as the new data type used for AE is always available. Thus our plugin will expose both exports that all SKSE editions will search for, so any SKSE edition will always detect our plugin properly. Thus we can combine both options:
 
 ```c++
+EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit auto SKSEPlugin_Version = []() noexcept {
+    SKSE::PluginVersionData v;
+    v.PluginName("MyPluginName");
+    v.PluginVersion({ 1, 0, 0, 0 });
+    v.UsesAddressLibrary(true);
+    return v;
+}();
+
+EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Query(const QueryInterface*, PluginInfo* pluginInfo) {
+    pluginInfo->name = SKSEPlugin_Version.pluginName;
+    pluginInfo->infoVersion = PluginInfo::kVersion;
+    pluginInfo->version = SKSEPlugin_Version.pluginVersion;
+    return true;
+}
 ```
 
 Note that the `SKSEPlugin_Query` function here is kept minimal, only configuring the required plugin info and returning `true`. In the past it was common to do certain compatibility checks (e.g. to check if SKSE was loaded in the Creation Kit), or initialize logging, within this function. This is now moved to `SKSEPlugin_Load`, since AE will not have the `SKSEPlugin_Query` function execute. Thus we keep our `SKSEPlugin_Query` semantically similar to the effect of declaring `SKSEPlugin_Version`, and ensure the startup logic is effectively identical between SE/VR and AE.
@@ -87,7 +114,20 @@ Once you convert to having both VR and non-VR in the same project, you can no lo
 
 Member variable access is more complex. There is no way to support direct member variable access. Instead CommonLibSSE NG migrates blocks of member variables, which are identical in their contiguous memory layout between VR and non-VR, into structs. These structs are accessed by reference, returned form a call to an accessor function. These functions are often called `GetRuntimeData()`, and the struct they returned called `RUNTIME_DATA`. The memory address used in the return result is varied based on the current runtime, ensuring the struct provides access to the variables with the correct memory offset. In general all invalid direct member access should result in a compile-time error, so your task at this point is to compile, identify the errors, and look at each class to identify the accessor function to use. You will then need to change your code to use the indirect access. Note that in some complex cases there can be multiple such structs and multiple accessor functions, where there are multiple separate blocks of member variables identical between VR and non-VR (although this is not common).
 
-Another use case, unique currently to the `RE::IMenu` class hierarchy, is upcasting complications. Due to the complex multiple inheritance in `RE::IMenu` types, and the different memory layouts, it is not safe to rely on `static_cast` to upcast to parent classes. In fact, in cross-VR builds of CommonLibSSE NG, any parent class that is not ABI-compatible in layout is not included in the class definition, making such upcasting impossible. As with member variable access, there are upcasting functions as an alternative, e.g. `AsMenuEventHandler()` to upcast to `RE::MenuEventHandler*`.
+Another use case, unique currently to the `RE::IMenu` class hierarchy, is upcasting complications. Due to the complex multiple inheritance in `RE::IMenu` types, and the different memory layouts, it is not safe to rely on `static_cast` (or implicit casting) to upcast to parent classes. In fact, in cross-VR builds of CommonLibSSE NG, any parent class that is not ABI-compatible in layout is not included in the class definition, making such upcasting impossible. As with member variable access, there are upcasting functions as an alternative, e.g. `AsMenuEventHandler()` to upcast to `RE::MenuEventHandler*`.
 
 ```c++
+// Previously
+void Foo(MenuEventHandler* handler, GFxValue root) { ... }
+void Bar(FavoritesMenu* menu) {
+    Foo(menu, menu->root);
+}
+
+// Now
+void Foo(MenuEventHandler* handler, GFxValue root) { ... }
+void Bar(FavoritesMenu* menu) {
+    Foo(menu->AsMenuEventHandler(), menu->GetRuntimeData().root);
+}
 ```
+
+A major complication to adding VR support to existing AE/SE projects currently is the incomplete reverse engineering on `RE::PlayerCharacter`. Mods which depend heavily on this class should investigate if the functionality they depend on is part of the covered members. If not, new RE needs to be done to find that functionality or the mod will need to remain non-VR for the time being.
