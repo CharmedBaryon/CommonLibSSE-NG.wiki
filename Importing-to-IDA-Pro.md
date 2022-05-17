@@ -2,7 +2,11 @@
 
 *This feature/guide is a work in progress and should not be used unless you intend to help bring it to completion.*
 
-The CommonLibSSE headers can be imported into IDA Pro to populate the local types with the reverse engineered content. To do this, set up IDA Pro in the following way. This feature depends on the Clang support, and therefore requires that you prepare a CMake preset for a Clang build. It is recommended that you use `Debug-All-ClangCL` for this. You only need to run the CMake configuration, not a full build. Next, in the disassembler view, go to the `Options->Compiler`. You should set the following options to fully parse the C++ headers:
+# Preparing CommonLibSSE NG
+The CommonLibSSE headers can be imported into IDA Pro to populate the local types with the reverse engineered content. To do this, set up IDA Pro in the following way. This feature depends on the Clang support, and therefore requires that you prepare a CMake preset for a Clang build. It is recommended that you use `Debug-All-ClangCL` for this. You only need to run the CMake configuration, not a full build.
+
+# Setting up IDA Pro
+Next, in the disassembler view, go to the `Options->Compiler`. You should set the following options to fully parse the C++ headers:
 
 * Set the `Source parser` option to `clang`.
 * Set your `Includes` to `C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.32.31326\include;C:\Dev\CommonLibSSE-NG\build\debug-all-clangcl\vcpkg_installed\x64-windows-static-md\include;C:\Dev\CommonLibSSE-NG\include`, as an example. This is three include directories separated by a semicolon. The first is the full path your MSVC C++ standard library headers (the exact path varies depending on the specific Visual Studio version, and whether you have installed Community or Professional edition). The second path is to the includes prepared by Vcpkg for your CommonLibSSE NG project directory, and will depend on the path where you cloned CommonLibSSE NG. The final one is the path to the CommonLibSSE NG include files, which also uses the same base directory to which you cloned CommonLibSSE NG.
