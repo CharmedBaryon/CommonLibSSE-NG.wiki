@@ -1,3 +1,5 @@
+![stability-beta](https://img.shields.io/static/v1?label=stability&message=beta&color=yellow&style=flat)
+
 In most cases, migrating an existing CommonLibSSE project to use CommonLibSSE NG is fairly simple. This guide will cover using CommonLibSSE NG if you are currently using the standard upstream version, powerof3's fork, or CommonLibVR. This tutorial assumes your goal is to use CommonLibSSE NG's runtime multi-targeting and will address that topic. Other cases like unit testing features and Clang support are not covered here (yet).
 
 # Step 1: Building with Vcpkg
