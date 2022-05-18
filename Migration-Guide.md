@@ -98,6 +98,29 @@ EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Query(co
 
 Note that the `SKSEPlugin_Query` function here is kept minimal, only configuring the required plugin info and returning `true`. In the past it was common to do certain compatibility checks (e.g. to check if SKSE was loaded in the Creation Kit), or initialize logging, within this function. This is now moved to `SKSEPlugin_Load`, since AE will not have the `SKSEPlugin_Query` function execute. Thus we keep our `SKSEPlugin_Query` semantically similar to the effect of declaring `SKSEPlugin_Version`, and ensure the startup logic is effectively identical between SE/VR and AE.
 
+CommonLibSSE NG includes some improvements that have been integrated from Fully Dynamic Game Engine's Trueflame library which can simplify the above declarations. First, while `SKSE::PluginVersionData` is kept for compatibility, we new `SKSE::PluginDeclaration` type can be used as its replacement. This class is designed to present a cleaner API, for example:
+
+```c++
+EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit PluginDeclaration({
+    .Version = "1.0.0.0"_v,
+    .Name = "MyPluginName",
+    .RuntimeCompatibility = VersionIndependence::AddressLibrary
+});
+```
+
+This declaration uses designated initialization rather than a lamba function, and higher level APIs (also note the use of the literal operator for `REL::Version`, another Fully Dynamic Game Engine feature that has been merged into CommonLibSSE NG). The `RuntimeCompatibility` property can be assigned to a value from the `SKSE::VersionIndependence` enum to indicate how your plugin is version-independent, or if it is not, this can be up to 16 version numbers of Skyrim runtimes with which your plugin is compatible. The default values for `PluginDeclaration` are different as well; the version number defaults to `1.0.0.0` if not set, and address library is set as the default compatibility mode.
+
+To further simplify on the above declaration, we can remove `SKSEPlugin_Query` entirely and replace the plugin declaration with:
+
+```c++
+SKSEPluginInfo(
+    .Version = "1.0.0.0"_v,
+    .Name = "MyPluginName"
+)
+```
+
+`SKSEPluginInfo` is a macro which replaces `SKSE::PluginDeclaration`, but also generates an `SKSEPlugin_Query` function in the form we used above which matches the same information, providing a simple declaration that works in SE, AE, and VR.
+
 At this point we can now build our plugin. If we were previously targeting AE and/or SE, now we have a single DLL that can work on both. If were using CommonLibVR we still are VR only. In the next step we will attempt to bring together AE/SE and VR so all three can run in a single plugin.
 
 # Step 4: Full Runtime Multi-Targeting
