@@ -1,8 +1,8 @@
-| Runtime Targets                      | Stability                                                                                                    |
-|--------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| <sup><sub>Non-VR Only</sub></sup>    | ![stability-beta](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat) |
-| <sup><sub>VR Only</sub></sup>        | ![stability-beta](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat) |
-| <sup><sub>VR and Non-VR </sub></sup> | ![stability-beta](https://img.shields.io/static/v1?label=stability&message=beta&color=yellow&style=flat)     |
+![stability-stable](https://img.shields.io/static/v1?label=stability%20(non-vr%20only)&message=stable&color=dimgreen&style=flat)
+
+![stability-stable](https://img.shields.io/static/v1?label=stability%20(vr%20only)&message=stable&color=dimgreen&style=flat)
+
+![stability-beta](https://img.shields.io/static/v1?label=stability%20(vr%20and%20non-vr)&message=beta&color=yellow&style=flat)
 
 # Multiple Runtime Targeting
 
