@@ -98,7 +98,7 @@ EXTERN_C [[maybe_unused]] __declspec(dllexport) bool SKSEAPI SKSEPlugin_Query(co
 
 Note that the `SKSEPlugin_Query` function here is kept minimal, only configuring the required plugin info and returning `true`. In the past it was common to do certain compatibility checks (e.g. to check if SKSE was loaded in the Creation Kit), or initialize logging, within this function. This is now moved to `SKSEPlugin_Load`, since AE will not have the `SKSEPlugin_Query` function execute. Thus we keep our `SKSEPlugin_Query` semantically similar to the effect of declaring `SKSEPlugin_Version`, and ensure the startup logic is effectively identical between SE/VR and AE.
 
-CommonLibSSE NG includes some improvements that have been integrated from Fully Dynamic Game Engine's Trueflame library which can simplify the above declarations. First, while `SKSE::PluginVersionData` is kept for compatibility, we new `SKSE::PluginDeclaration` type can be used as its replacement. This class is designed to present a cleaner API, for example:
+CommonLibSSE NG includes some improvements that have been integrated from Fully Dynamic Game Engine's Trueflame library which can simplify the above declarations. First, while `SKSE::PluginVersionData` is kept for compatibility, the new `SKSE::PluginDeclaration` type can be used as its replacement. This class is designed to present a cleaner API, for example:
 
 ```c++
 EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit PluginDeclaration({
