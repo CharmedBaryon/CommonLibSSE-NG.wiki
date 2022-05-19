@@ -25,8 +25,10 @@ SKSEPluginInfo(
 This macro will declare `SKSEPLugin_Version` as a `SKSE::PluginDeclaration` (a CommonLibSSE NG class which syntactically and semantically improves upon `SKSE::PluginVersionData` -- the content passed to the macro is the content of the declaration), and additionally defines an `SKSEPlugin_Query` function which will match it. Note that Address Library use is the default with `SKSE::PluginDeclaration`. The equivalent in a traditional project would be:
 
 ```c++
+using namespace SKSE;
+
 EXTERN_C [[maybe_unused]] __declspec(dllexport) constinit auto SKSEPlugin_Version = []() noexcept {
-    SKSE::PluginVersionData v;
+    PluginVersionData v;
     v.PluginName("PluginName");
     v.PluginVersion({ 1, 0, 0, 0 });
     v.UsesAddressLibrary(true);
