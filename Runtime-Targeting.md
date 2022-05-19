@@ -58,6 +58,27 @@ The following vcpkg ports are provided for selective runtime builds:
 * `commonlibsse-ng-flatrim`: AE and SE, but not VR.
 
 # Tools for Multi-Runtime Support
+## `SKSEPluginInfo`
+This macro will define `SKSEPlugin_Version` and `SKSEPlugin_Query` for you. The macro should receive the contents that will be put into `SKSEPlugin_Version`, as declared using `SKSE::PluginDeclaration`. `SKSE::PluginDeclaration` is defined as a struct literal, so the contents must be ordered. For clarity, designated initialization is recommended, although in C++ this still requires ordering to be maintained.
+
+```c++
+SKSEPluginInfo(
+    .Version = "1.0.0.0_v",
+    .Name = "Version-Independent Plugin",
+    .Author = "John Doe",
+    .SupportEmail = "support@example.com",
+    .RuntimeCompatibility = VersionIndependence::AddressLibrary
+)
+```
+
+```c++
+SKSEPluginInfo(
+    .Version = "1.0.0.0_v",
+    .Name = "Version-Dependent Plugin",
+    .RuntimeCompatibility = { RUNTIME_SSE_1_5_97_0, RUNTIME_SSE_1_6_353_0 }
+)
+```
+
 ## `REL::Module::IsAE`, `REL::Module::IsSE`, `REL::Module::IsVR`, `REL::Module::GetRuntime()`
 These functions allow checking if the current runtime module AE, SE, or VR. These functions are generally `inline` but may be `constexpr` on selective runtime builds, when the query can be determined at compile time. The `GetRuntime()` call returns an enum of type `REL::Module::Runtime` representing, SE, AE, or VR.
 
