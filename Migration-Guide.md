@@ -119,7 +119,14 @@ SKSEPluginInfo(
 )
 ```
 
-`SKSEPluginInfo` is a macro which replaces `SKSE::PluginDeclaration`, but also generates an `SKSEPlugin_Query` function in the form we used above which matches the same information, providing a simple declaration that works in SE, AE, and VR.
+`SKSEPluginInfo` is a macro which replaces `SKSE::PluginDeclaration`, but also generates an `SKSEPlugin_Query` function in the form we used above which matches the same information, providing a simple declaration that works in SE, AE, and VR. Your `SKSEPlugin_Load` function definition can also be simplified for readability:
+
+```c++
+SKSEPluginLoad(LoadInterface* skse) {
+    ...
+    return true;
+}
+```
 
 At this point we can now build our plugin. If we were previously targeting AE and/or SE, now we have a single DLL that can work on both. If were using CommonLibVR we still are VR only. In the next step we will attempt to bring together AE/SE and VR so all three can run in a single plugin.
 
