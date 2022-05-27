@@ -45,7 +45,7 @@ add_subdirectory("path/to/CommonLibSSE")
 
 This line should be removed and replaced with:
 ```cmake
-find_package(CommonLibSSE REQUIRED)
+find_package(CommonLibSSE CONFIG REQUIRED)
 ```
 
 Now reconfigure CMake and attempt to build. If all went well Vcpkg will now download and build CommonLibSSE for you, and your project will compile against it.
@@ -101,7 +101,7 @@ Note that the `SKSEPlugin_Query` function here is kept minimal, only configuring
 CommonLibSSE NG includes some improvements that have been integrated from Fully Dynamic Game Engine's Trueflame library which can simplify the above declarations. First, while `SKSE::PluginVersionData` is kept for compatibility, the new `SKSE::PluginDeclaration` type can be used as its replacement. However, even this is not needed, since CommonLibSSE NG can generate and inject both the `SKSEPlugin_Version` and `SKSEPlugin_Query` functions through CMake. We do this by using `add_commonlibsse_plugin` in place of `add_library` in `CMakeLists.txt`.
 
 ```cmake
-find_package(CommonLibSSE REQUIRED)
+find_package(CommonLibSSE CONFIG REQUIRED)
 
 add_commonlibsse_plugin(${PROJECT_NAME}
     SOURCES ${headers} ${sources}
