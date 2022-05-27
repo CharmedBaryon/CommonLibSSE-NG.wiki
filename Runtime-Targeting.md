@@ -230,3 +230,5 @@ add_commonlibsse_plugin(<target>
     SOURCES <path> [<path> ...]
 )
 ```
+
+When using this method, you can remove your use of `SKSEPlugin_Version`, `SKSEPlugin_Query`, and/or `SKSEPluginInfo` from your source code. You also no longer need to link `CommonLibSSE::CommonLibSSE` for that CMake target, as the CMake function configures that for you.
