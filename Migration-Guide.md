@@ -143,6 +143,9 @@ add_commonlibsse_plugin(<target>
 
     # Omit from all targets, same as used with add_library.
     EXCLUDE_FROM_ALL
+
+    # List of the sources to include in the target, as would be the parameters to add_library.
+    SOURCES <path> [<path>...]
 )
 ```
 
