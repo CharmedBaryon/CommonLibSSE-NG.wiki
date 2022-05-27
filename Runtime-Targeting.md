@@ -180,3 +180,53 @@ A macro which is always set by CommonLibSSE NG. This macro can be used to detect
 
 # Current Limitations
 Currently, there is full coverage of all (known) VR and non-VR functionality in a combined runtime build, with the exception of the `RE::PlayerCharacter` class. This class has major differences in VR and has not been reverse engineered in VR to the extent it has in non-VR runtimes. Therefore, mods which depend on member variables of this class should remain on a "flatrim" build (indeed, since the members are not RE'ed on VR, even doing a separate VR build is currently not an option, until reverse engineering on this class advances).
+
+# CMake Integration
+A useful way to both simplify your project, make it more maintainable, but also ensure your plugin is detected properly across multiple runtimes, is to use CMake to define your plugin metadata. You can do this by replacing `add_library` with `add_commonlibsse_plugin` in `CMakeLists.txt`.
+
+```cmake
+find_package(CommonLibSSE CONFIG REQUIRED)
+
+add_commonlibsse_plugin(${PROJECT_NAME} SOURCES ${headers} ${sources})
+```
+
+This will automatically generate `SKSEPlugin_Version` and `SKSEPlugin_Query` and use your CMake project and target information to fill in the plugin name and version metadata. It will also default to declaring its compatibility mode is using Address Library. All of this can be overridden.
+
+```cmake
+add_commonlibsse_plugin(<target>
+    # The plugin's name, defaults to target.
+    NAME <string>
+
+    # The plugin's author, empty by default.
+    AUTHOR <string>
+
+    # The support email address, empty by default.
+    EMAIL <string>
+
+    # The plugin version number, defaults to ${PROJECT_VERSION}.
+    VERSION <version number>
+
+    # Indicates the plugin is compatible with all runtimes via address library. This is the default if no
+    # other compatibilility mode is specified. Can be used with USE_SIGNATURE_SCANNING but not
+    # COMPATIBLE_RUNTIMES.
+    USE_ADDRESS_LIBRARY
+
+    # Indicates the plugin is compatible with all runtimes via signature scanning.  Can be used with
+    # USE_ADDRESS_LIBRARY but not COMPATIBLE_RUNTIMES.
+    USE_SIGNATURE_SCANNING
+
+    # List of up to 16 Skyrim versions the plugin is compatible with. Cannot be used with
+    # USE_ADDRESS_LIBRARY or USE_SIGNATURE_SCANNING.
+    COMPATIBLE_RUNTIMES <version number> [<version number>...]
+
+    # The minimum SKSE version to support; defaults to 0, and recommended by SKSE project to be left
+    # 0.
+    MINIMUM_SKSE_VERSION <version number>
+
+    # Omit from all targets, same as used with add_library.
+    EXCLUDE_FROM_ALL
+
+    # List of the sources to include in the target, as would be the parameters to add_library.
+    SOURCES <path> [<path> ...]
+)
+```
