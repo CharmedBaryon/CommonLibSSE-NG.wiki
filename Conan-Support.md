@@ -14,7 +14,7 @@ Conan can address these problems by having true repositories of builds rather th
 # Building CommonLibSSE NG with Conan
 To develop CommonLibSSE NG itself (not a plugin based on it), you can use Conan to manage dependencies. First, Conan 1.49 or later is required. At the time of this writing, this is a preview release and available from the GitHub releases page. It is also a requirement at the time of this writing that your Conan profile use Visual Studio compiler version 16 (2019). This is due to many Conan artifacts currently not being built yet for version 17 (2022). You can deal with this by modifying your default Conan profile at `%USERPROFILE%\Conan\profiles\default` to use version 16. While there, also set the default generator to be Ninja, since CommonLibSSE NG is only supported for use with the Ninja generator.
 
-```toml
+```ini
 [settings]
 os=Windows
 os_build=Windows
@@ -51,7 +51,7 @@ conan remote add colorglass-commonlibsse-ng https://gitlab.example.com/api/v4/pr
 
 Once the remote is added, you can add CommonLibSSE NG to your `conanfile.txt` requirements.
 
-```toml
+```ini
 [requires]
 commonlibsse-ng/3.5.0
 ```
