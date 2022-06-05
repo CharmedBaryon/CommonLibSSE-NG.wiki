@@ -44,7 +44,7 @@ This forces the use of compiler version 16 when finding dependencies, even if yo
 
 Now in the CommonLibSSE NG project directory run `conan install .\conanfile.txt`. Conan will fetch the dependencies and setup the toolchain. You may see an error stating `ERROR: Error in generator 'CMakeToolchain': VS non-existing installation: Visual Studio 16` if you do not have Visual Studio 2019 installed. This is okay and you can ignore the error.
 
-You should now be able to develop with CommonLibSSE NG if you use any of the MSVC Conan-specific configuration/build presets from `CMakePresets.json`, e.g. using the build preset `debug-msvc-conan-all`.
+If Conan created a `CMakeUserPresets.json` file in your root directory, delete it. CommonLibSSE NG prefers you to use its own `CMakePresets.json` presets for Conan (this is a bit at odds with the Conan methodology of abstracting CMake, but important to maintain proper IDE and CI integration). You should now be able to develop with CommonLibSSE NG if you use any of the MSVC Conan-specific configuration/build presets from `CMakePresets.json`, e.g. using the build preset `debug-msvc-conan-all`.
 
 Note that due to the way Conan generates the toolchain file, you cannot switch on-the-fly between MSVC and Clang-CL builds. You must run `conan install` again specifying Clang-CL as the compiler to generate a new toolchain for Clang-CL specifically if you want to switch to a `*-clang-cl-conan-*` preset. Clang-CL builds for Conan are not officially supported upstream yet and are not tested, so attempt to use it at your own risk.
 
