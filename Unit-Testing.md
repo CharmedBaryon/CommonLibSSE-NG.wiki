@@ -1,4 +1,4 @@
-![stability-beta](https://img.shields.io/static/v1?label=stability&message=beta&color=yellow&style=flat)
+![stability-stable](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat)
 
 # Running Without Skyrim
 Due to the ease with which it is possible to trigger loading (or attempting to load) the Skyrim executable module to handle Address Library IDs and memory offsets, it is important to be careful with how any `REL::Relocation` is used or when resolving addresses and offsets of `REL::ID`, `REL::Offset`, and other similar classes. A good practice is to avoid static declarations at the namespace or class level, and instead access any of these through functions.
