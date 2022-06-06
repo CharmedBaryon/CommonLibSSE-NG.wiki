@@ -44,3 +44,18 @@ earliest version available. Currently Conan builds are available for the followi
 * Release/x86_64/Windows/Visual Studio/17
 
 When running `conan install ./conanfile.txt` Conan will now fetch and install CommonLibSSE NG for you, and you can use it normally.
+
+## Selective Runtime Support
+Selective runtime support is handled via package options.
+
+```ini
+[requires]
+commonlibsse-ng/3.5.0
+
+[options]
+commonlibsse-ng:ae=True
+commonlibsse-ng:se=True
+commonlibsse-ng:vr=True
+```
+
+The default is to support all three runtimes. To get a build with selective runtimes, disable any runtimes you do not want.
