@@ -24,13 +24,7 @@ Currently Clang support with CommonLibSSE NG is based on the use of the Clang-CL
 CommonLibSSE NG uses Conan only for package management and not as a full build frontend. `conan build .` does not currently work, instead CMake should continue to be used directly using the existing predefined presets from `CMakePresets.json` (this is in fact a more modern setup; Conan's interface abstracts the fact that it only requires CMake 3.15.0 and later, which is prior to the creation of `CMakePresets.json`).
 
 # Consuming CommonLibSSE NG with Conan
-CommonLibSSE NG's Conan repository is hosted by GitLab for its GitLab mirror. You must add this remote to Conan to be able to use the dependency.
-
-```commandline
-conan remote add colorglass-commonlibsse-ng https://gitlab.example.com/api/v4/projects/36770085/packages/conan
-```
-
-Once the remote is added, you can add CommonLibSSE NG to your `conanfile.txt` requirements.
+You can add CommonLibSSE NG to your `conanfile.txt` (or `conanfile.py`) requirements.
 
 ```ini
 [requires]
