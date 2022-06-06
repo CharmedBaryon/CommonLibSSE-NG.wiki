@@ -18,7 +18,10 @@ You can deal with this in one of two ways. The first method is to use source pac
 
 You should now be able to develop with CommonLibSSE NG if you use any of the MSVC Conan-specific configuration/build presets from `CMakePresets.json`, e.g. using the build preset `debug-msvc-conan-all`.
 
-Note that currently Clang support with CommonLibSSE NG is based on the use of the Clang-CL driver, which Conan does not support at this time. Therefore you can build with Conan only using MSVC.
+## Current Limitations
+Currently Clang support with CommonLibSSE NG is based on the use of the Clang-CL driver, which Conan does not support at this time. Therefore you can build with Conan only using MSVC.
+
+CommonLibSSE NG uses Conan only for package management and not as a full build frontend. `conan build .` does not currently work, instead CMake should continue to be used directly using the existing predefined presets from `CMakePresets.json` (this is in fact a more modern setup; Conan's interface abstracts the fact that it only requires CMake 3.15.0 and later, which is prior to the creation of `CMakePresets.json`).
 
 # Consuming CommonLibSSE NG with Conan
 CommonLibSSE NG's Conan repository is hosted by GitLab for its GitLab mirror. You must add this remote to Conan to be able to use the dependency.
