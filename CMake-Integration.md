@@ -1,3 +1,5 @@
+![stability-stable](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat)
+
 CommonLibSSE NG simplifies creation of plugins by integrating with CMake, allowing you to avoid code that repeats yourself to make a plugin that is detected by SKSE.
 
 # Defining a Plugin with CMake
