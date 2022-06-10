@@ -19,7 +19,13 @@ You can deal with this in one of two ways. The first method is to use source pac
 You should now be able to develop with CommonLibSSE NG if you use any of the MSVC Conan-specific configuration/build presets from `CMakePresets.json`, e.g. using the build preset `debug-msvc-conan-all`.
 
 # Consuming CommonLibSSE NG with Conan
-You can add CommonLibSSE NG to your `conanfile.txt` (or `conanfile.py`) requirements.
+You can add CommonLibSSE NG to your `conanfile.txt` (or `conanfile.py`) requirements. First you you must add the appropriate Color-Glass/Skyrim NG repository:
+
+```commandline
+conan remote add colorglass https://charmedbaryon.jfrog.io/artifactory/api/conan/default-conan
+```
+
+Then add the dependency:
 
 ```ini
 [requires]
