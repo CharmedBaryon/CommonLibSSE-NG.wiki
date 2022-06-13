@@ -16,4 +16,4 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 | [NPC AI Process Position Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69326) | Doodlezoid & Maxsu           |  ✔️  |  ✔️  | ✔️   |
 | [OnHit Animations Framework - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69298)  | Doodlezoid & Maxsu           |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       | Doodlezoid, Maxsu & NickaNak |  ✔️  |  ✔️  | ✔️   |
-| [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     | Doodlezoid                   |  ✔️  |  ✔️  | ✔️   |
+| [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     | Doodlezoid                   |  ✔️  |  ✔️  | ❌   |
