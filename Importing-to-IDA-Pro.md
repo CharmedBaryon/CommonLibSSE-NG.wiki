@@ -3,7 +3,7 @@
 *This feature/guide is a work in progress and should not be used unless you intend to help bring it to completion.*
 
 # Preparing CommonLibSSE NG
-The CommonLibSSE headers can be imported into IDA Pro to populate the local types with the reverse engineered content. To do this, set up IDA Pro in the following way. This feature depends on the Clang support, and therefore requires that you prepare a CMake preset for a Clang build. It is recommended that you use `Debug-All-ClangCL` for this. You only need to run the CMake configuration, not a full build.
+The CommonLibSSE headers can be imported into IDA Pro to populate the local types with the reverse engineered content. To do this, set up IDA Pro in the following way. This feature depends on the Clang support, and therefore requires that you prepare a CMake preset for a Clang build. It is recommended that you use `debug-clang-cl-vcpkg-all` for this. You only need to run the CMake configuration, not a full build. Using a Vcpkg preset is recommended over Conan, as it provides a unified include path for all of your dependencies, making your include path setup easier.
 
 # Setting up IDA Pro
 Next, in the disassembler view, go to the `Options->Compiler`. You should set the following options to fully parse the C++ headers:
