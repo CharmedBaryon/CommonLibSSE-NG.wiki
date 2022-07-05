@@ -14,6 +14,7 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 | [LibFire](https://github.com/fireundubh/LibFire)                                              |  ✔️  |  ✔️  | ❌   |
 | [LibMathf](https://github.com/fireundubh/LibMathf)                                            |  ✔️  |  ✔️  | ✔️   |
 | [LibTurtleClub](https://github.com/fireundubh/LibTurtleClub)                                  |  ✔️  |  ✔️  | ✔️   |
+| [Notification Filter](https://www.nexusmods.com/skyrimspecialedition/mods/67925)              |  ✔️  |  ✔️  | ❌   |
 | [NPC AI Process Position Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69326) |  ✔️  |  ✔️  | ✔️   |
 | [OnHit Animations Framework - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69298)  |  ✔️  |  ✔️  | ✔️   |
 | [QuickLoot EE](https://www.nexusmods.com/skyrimspecialedition/mods/69980)                     |  ✔️  |  ✔️  | ❌   |
