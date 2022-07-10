@@ -10,6 +10,7 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 | [Animated Static Reload Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69331)  |  ✔️  |  ✔️  | ✔️   |
 | Catalyst                                                                                      |  ✔️  |  ✔️  | ✔️   |
 | [Chocolate Poise](https://www.nexusmods.com/skyrimspecialedition/mods/70478)                  |  ✔️  |  ✔️  | ❌   |
+| [Crash Logger SSE VR](https://www.nexusmods.com/skyrimspecialedition/mods/59818)              |  ✔️  |  ✔️  | ✔️   |
 | [Fully Dynamic Game Engine](https://gitlab.com/colorglass/fully-dynamic-game-engine)          |  ✔️  |  ✔️  | ✔️   |
 | [LibFire](https://github.com/fireundubh/LibFire)                                              |  ✔️  |  ✔️  | ❌   |
 | [LibMathf](https://github.com/fireundubh/LibMathf)                                            |  ✔️  |  ✔️  | ✔️   |
@@ -18,5 +19,6 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 | [NPC AI Process Position Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69326) |  ✔️  |  ✔️  | ✔️   |
 | [OnHit Animations Framework - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69298)  |  ✔️  |  ✔️  | ✔️   |
 | [QuickLoot EE](https://www.nexusmods.com/skyrimspecialedition/mods/69980)                     |  ✔️  |  ✔️  | ❌   |
+| [Recoil On Objects](https://www.nexusmods.com/skyrimspecialedition/mods/70719)                |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       |  ✔️  |  ✔️  | ✔️   |
 | [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     |  ✔️  |  ✔️  | ❌   |
