@@ -22,3 +22,4 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 | [Recoil On Objects](https://www.nexusmods.com/skyrimspecialedition/mods/70719)                |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       |  ✔️  |  ✔️  | ✔️   |
 | [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     |  ✔️  |  ✔️  | ❌   |
+| [Wade in Water Redone](https://www.nexusmods.com/skyrimspecialedition/mods/71418)             |  ✔️  |  ✔️  | ✔️   |
