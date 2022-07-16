@@ -5,6 +5,8 @@ Welcome to the CommonLibSSE NG documentation. See the sidebar for topics related
 * [Color-Glass Studios Vcpkg Repository](https://gitlab.com/colorglass/vcpkg-colorglass): Has the Skyrim NG project's Vcpkg ports of CommonLibSSE NG, as well as other CommonLibSSE forks and other ports useful for Skyrim mod developers.
 
 # List of CommonLibSSE NG Projects
+You can learn more about using CommonLibSSE NG by viewing the source code and testing existing projects which use it. The following is a list of currently known projects released or in development using CommonLibSSE NG.
+
 | Name                                                                                          | SE  | AE  | VR  |
 |-----------------------------------------------------------------------------------------------|-----|-----|-----|
 | [Animated Static Reload Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69331)  |  ✔️  |  ✔️  | ✔️   |
