@@ -1,4 +1,4 @@
-![stability-experimental](https://img.shields.io/static/v1?label=stability&message=experimental&color=orange&style=flat)
+![stability-wip](https://img.shields.io/static/v1?label=stability&message=experimental&color=orange&style=flat)
 
 Starting in release 3.5.0, CommonLibSSE NG now supports using the Conan package manager both to manage its own build dependencies and as a method of using CommonLibSSE NG in your own projects.
 
