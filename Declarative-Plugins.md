@@ -9,7 +9,7 @@ Declarative plugins are SKSE plugins that utilize a system of integrating with S
 The foundation of the declarative plugin system is the existing declarative CMake integration, which allows CMake to generate the entities in the final DLL which SKSE requires to identify your SKSE plugin. You can extend the CMake integration to support the declarative system by adding the `DECLARATIVE` option to `add_commonlibsse_plugin`.
 
 ```cmake
-include(CommonLibSSE)
+find_package(CommonLibSSE CONFIG REQUIRED)
 
 add_commonlibsse_plugin(${PROJECT_NAME} DECLARATIVE SOURCES ${headers} ${sources})
 ```
