@@ -45,6 +45,9 @@ If two handlers have the same priority, their order of execution relative to eac
 
 For the majority of plugins it should be sufficient (to emulate the traditional pre-AE behavior of most plugin authors, in which logging is initialized early in `SKSEPlugin_Query`), to only use a single `OnSKSEPluginInit` handler that initializes logging, and then use `OnSKSEPluginLoaded` for all other handlers.
 
+## Reporting Incompatibility
+Unlike `SKSEPlugin_Load`, declarative handlers do not return any value. Any handler can throw an exception, which will indicate an error during loading. For AE runtimes, this results in a modal dialog from SKSE reporting the plugin failed to load. The special exception type `SKSE::PluginIncompatible` accomplishes the equivalent of returning `false` from `SKSEPlugin_Load`, which fails the plugin loading without an error message to the user.
+
 # Handling Messages
 The declarative loader not only handles the lifecycle of the plugin, but also messages. A message handler is registered automatically to facilitate this (as a relative feature, CommonLibSSE NG supports registering multiple message listeners, so this does not prevent you from still registering listeners the imperative way). Message handlers use a priority system similar to that used for loading.
 
