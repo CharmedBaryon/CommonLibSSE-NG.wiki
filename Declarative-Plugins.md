@@ -11,7 +11,9 @@ The foundation of the declarative plugin system is the existing declarative CMak
 ```cmake
 find_package(CommonLibSSE CONFIG REQUIRED)
 
-add_commonlibsse_plugin(${PROJECT_NAME} DECLARATIVE SOURCES ${headers} ${sources})
+add_commonlibsse_plugin(${PROJECT_NAME} DECLARATIVE
+    SOURCES ${headers} ${sources}
+)
 ```
 
 Alternatively, the declarative plugin system can be enabled in code by using the macro `UseSKSEPluginLoader`, which should be placed in a single source file.
