@@ -1,3 +1,5 @@
+![from-1.0.0](https://img.shields.io/static/v1?label=from&message=1.0.0&color=dimgreen&style=flat)
+
 ![stability-stable](https://img.shields.io/static/v1?label=stability&message=stable&color=dimgreen&style=flat)
 
 The CommonLibSSE debug symbols can be imported into IDA Pro to populate the local types with the reverse engineered content. You will need to do a build of CommonLibSSE first. It is recommended that you use `debug-msvc-vcpkg` for this (or at least use a debug, MSVC build). Perform a build specifically for the runtime you are interested in, e.g. `debug-msvc-vcpkg-ae` if you are using AE. *Do not use a multi-runtime build* as it may not match the struct or vtable layouts properly. You will need to run the CMake configuration and build the project.
