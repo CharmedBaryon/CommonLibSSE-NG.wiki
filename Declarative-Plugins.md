@@ -88,6 +88,8 @@ Like loading handlers, there are aliases for certain priorities. `On*MessageRece
 # Declarative Hooks
 Declarative hooks allow for hooking call sites and functions declaratively, which embodies the hook as an object. The object's lifetime is the lifetime of the hook (i.e. destruction of the object unhooks). All hooks can also be manually unhooked/rehooked by reassignment or invoking the `Detach()` member function.
 
+When a hook is active, applying the hook (`operator()`) will execute the original functionality that was hooked. If you are using a lambda as your hook, note that, due to the lambda existing in a context prior to the full definition of the hook, this will only work if the hook is a global or static variable. It is recommended that hooks be static variables of functions, and not global/static member variables, since the later will force eager instantiation and prevent mocking and testing of the hook.
+
 ## Call/Branch Hooks
 A call or branch hook is instantiated with the `SKSE::BranchHook` class, which is templated on the callee function type. The first parameter is the ID of the function where the call is made, and the second is the offset to the instruction within that function. The thirdis a function pointer for the hook. A lambda can be used for the hook, provided that it does not capture any ambient parameters.
 
