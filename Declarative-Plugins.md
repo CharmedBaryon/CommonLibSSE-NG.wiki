@@ -82,3 +82,42 @@ OnSKSEMessage(MessagingInterface::kDataLoaded, 15, msg) {
 ```
 
 Like loading handlers, there are aliases for certain priorities. `On*MessageReceiving` handlers are the minimum (most negative) priority, and run before all others, and `On*MessageReceived` is the maximum priority, running after all others. As with loading handlers, any number of message handlers can be declared in any number of source files (but they should not be used in header files).
+
+# Declarative Hooks
+Declarative hooks allow for hooking call sites and functions declaratively, which embodies the hook as an object. The object's lifetime is the lifetime of the hook (i.e. destruction of the object unhooks). All hooks can also be manually unhooked/rehooked by reassignment or invoking the `Detach()` member function.
+
+## Call/Branch Hooks
+A call or branch hook is instantiated with the `SKSE::BranchHook` class, which is templated on the callee function type. The first parameter is the ID of the function where the call is made, and the second is the offset to the instruction within that function. The thirdis a function pointer for the hook. A lambda can be used for the hook, provided that it does not capture any ambient parameters.
+
+```c++
+SKSE::BranchHook<bool(RE::Actor*, bool)> Hook(RELOCATION_ID(123, 456), 0x10,
+    [](auto* self, auto value) {
+        return !Hook(self, value); // Hook inverts the return value;
+    });
+```
+
+Every `BranchHook` has its own `Trampoline` space allocated automatically, and both validates and automates the use of the correct instructions for the hook. The target instruction will be validated to be hookable, and the correct instruction will be automatically used (i.e. you do not need to determine if it is 5 or 6 bytes, or a call or branch). Logging is also performed automatically.
+
+## Function Hooks
+A function hook hooks the callee itself, rather than the call site, thus intercepting all calls to the function. Function hooks take the ID, offset, or function pointer to the function as the first parameter, and a function pointer/lambda for the hook as the second. As with other hooks, if a lambda is used, it must not capture any ambient variables.
+
+```c++
+SKSE::FunctionHook<bool(RE::Actor*, bool)> Hook(RELOCATION_ID(123, 456),
+    [](auto* self, auto value) {
+        return !Hook(self, value); // Hook inverts the return value;
+    });
+```
+
+Internally, the `FunctionHook` is implemented using Microsoft's Detours library. Extensive logging support is included.
+
+## Virtual Function Hooks
+A virtual function hook will hook a specific entry in a single virtual function table. Although this is simple and has been commonly done in the past (where function hooking was not supported by CommonLibSSE), it should be noted that these hooks are not inherited by subclasses, and so it is most commonly better to use a `FunctionHook`. Still, there may be cases where hooking a virtual function for single class in an object hierarchy only is desired. Virtual function hooks take the ID or offset of the vtable as their first argument, and the index of the function in the table as the second (this is the index, not the byte offset; therefore e.g. function index 3 maps to an offset of 24 bytes within the table). Furthermore, some vtables differ in their indices between SE/AE and VR, so care should be taken when making portable plugins.
+
+```c++
+SKSE::FunctionHook<void(RE::Actor*, RE::TESBoundObject*, bool, bool)> PlayPickUpSoundHook(RE::VTABLE_Actor, RE::Relocate(0xA3, 0xA4),
+    [](auto* self, auto* object, auto pickup, auto use) {
+        log::info("Picking up an object!");
+        PlayPickUpSoundHook(self, object, pickup, use);
+        log::info("Object picked up!");
+    });
+```
