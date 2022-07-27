@@ -1,3 +1,5 @@
+![from-4.0.0](https://img.shields.io/static/v1?label=from&message=4.0.0&color=dimgreen&style=flat)
+
 ![stability-wip](https://img.shields.io/static/v1?label=stability&message=wip&color=orange&style=flat)
 
 Declarative plugins are SKSE plugins that utilize a system of integrating with SKSE by merely declaring blocks of code, rather than imperatively hooking into or registering for SKSE events. Declarative plugins are a feature imported from Fully Dynamic Game Engine's Trueflame static library, now brought natively into CommonLibSSE. The advantages of the declarative system are:
