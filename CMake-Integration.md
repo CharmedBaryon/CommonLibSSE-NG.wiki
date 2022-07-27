@@ -3,6 +3,8 @@
 CommonLibSSE NG simplifies creation of plugins by integrating with CMake, allowing you to avoid code that repeats yourself to make a plugin that is detected by SKSE.
 
 # Defining a Plugin with CMake
+![from-3.4.0](https://img.shields.io/static/v1?label=from&message=3.4.0&color=dimgreen&style=flat)
+
 A useful way to both simplify your project, make it more maintainable, but also ensure your plugin is detected properly across multiple runtimes, is to use CMake to define your plugin metadata. You can do this by replacing `add_library` with `add_commonlibsse_plugin` in CMakeLists.txt.
 
 ```cmake
@@ -63,6 +65,8 @@ auto version = plugin->GetVersion();
 ```
 
 # Adding SKSE Properties to Existing Targets
+![from-4.0.0](https://img.shields.io/static/v1?label=from&message=4.0.0&color=dimgreen&style=flat)
+
 To add SKSE plugin data to an existing target, you can call `target_commonlibsse_properties`.
 
 ```cmake
