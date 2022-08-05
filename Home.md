@@ -9,6 +9,7 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 
 | Name                                                                                          | SE  | AE  | VR  |
 |-----------------------------------------------------------------------------------------------|-----|-----|-----|
+| [AddItemMenu - NG](https://www.nexusmods.com/skyrimspecialedition/mods/71409)                 |  ✔️  |  ✔️  | ✔️   |
 | [Animated Static Reload Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69331)  |  ✔️  |  ✔️  | ✔️   |
 | Catalyst                                                                                      |  ✔️  |  ✔️  | ✔️   |
 | [Chocolate Poise](https://www.nexusmods.com/skyrimspecialedition/mods/70478)                  |  ✔️  |  ✔️  | ❌   |
@@ -20,6 +21,8 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 | [Notification Filter](https://www.nexusmods.com/skyrimspecialedition/mods/67925)              |  ✔️  |  ✔️  | ❌   |
 | [NPC AI Process Position Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69326) |  ✔️  |  ✔️  | ✔️   |
 | [OnHit Animations Framework - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69298)  |  ✔️  |  ✔️  | ✔️   |
+| [POISE - Stagger Overhaul - NG](https://www.nexusmods.com/skyrimspecialedition/mods/72692)    |  ✔️  |  ✔️  | ❌   |
+| [Precision](https://www.nexusmods.com/skyrimspecialedition/mods/72347)                        |  ✔️  |  ✔️  | ❌   |
 | [QuickLoot EE](https://www.nexusmods.com/skyrimspecialedition/mods/69980)                     |  ✔️  |  ✔️  | ❌   |
 | [Recoil On Objects](https://www.nexusmods.com/skyrimspecialedition/mods/70719)                |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       |  ✔️  |  ✔️  | ✔️   |
