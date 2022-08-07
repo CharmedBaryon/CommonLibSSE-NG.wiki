@@ -26,5 +26,6 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 | [QuickLoot EE](https://www.nexusmods.com/skyrimspecialedition/mods/69980)                     |  ✔️  |  ✔️  | ❌   |
 | [Recoil On Objects](https://www.nexusmods.com/skyrimspecialedition/mods/70719)                |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       |  ✔️  |  ✔️  | ✔️   |
+| [Stagger On Hit](https://www.nexusmods.com/skyrimspecialedition/mods/72896)                   |  ✔️  |  ✔️  | ❌   |
 | [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     |  ✔️  |  ✔️  | ❌   |
 | [Wade in Water Redone](https://www.nexusmods.com/skyrimspecialedition/mods/71418)             |  ✔️  |  ✔️  | ✔️   |
