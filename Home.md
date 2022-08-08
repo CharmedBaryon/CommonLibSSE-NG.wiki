@@ -11,6 +11,7 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 |-----------------------------------------------------------------------------------------------|-----|-----|-----|
 | [AddItemMenu - NG](https://www.nexusmods.com/skyrimspecialedition/mods/71409)                 |  ✔️  |  ✔️  | ✔️   |
 | [Animated Static Reload Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69331)  |  ✔️  |  ✔️  | ✔️   |
+| [Better Escape Combat - NG](https://www.nexusmods.com/skyrimspecialedition/mods/72901)        |  ✔️  |  ✔️  | ❌   |
 | Catalyst                                                                                      |  ✔️  |  ✔️  | ✔️   |
 | [Chocolate Poise](https://www.nexusmods.com/skyrimspecialedition/mods/70478)                  |  ✔️  |  ✔️  | ❌   |
 | [Crash Logger SSE VR](https://www.nexusmods.com/skyrimspecialedition/mods/59818)              |  ✔️  |  ✔️  | ✔️   |
