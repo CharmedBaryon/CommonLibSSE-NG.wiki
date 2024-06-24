@@ -29,6 +29,7 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 | [Precision](https://www.nexusmods.com/skyrimspecialedition/mods/72347)                        |  ✔️  |  ✔️  | ❌   |
 | [QuickLoot EE](https://www.nexusmods.com/skyrimspecialedition/mods/69980)                     |  ✔️  |  ✔️  | ❌   |
 | [Recoil On Objects](https://www.nexusmods.com/skyrimspecialedition/mods/70719)                |  ✔️  |  ✔️  | ✔️   |
+| [Skypal NG](https://github.com/Dylbill-Iroh/Skypal_NG)                                        |  ✔️  |  ✔️  | ✔️   |
 | [Stagger Direction Fix - NG](https://www.nexusmods.com/skyrimspecialedition/mods/69291)       |  ✔️  |  ✔️  | ✔️   |
 | [Stagger On Hit - NG](https://www.nexusmods.com/skyrimspecialedition/mods/72896)              |  ✔️  |  ✔️  | ✔️   |
 | [Target Focus](https://www.nexusmods.com/skyrimspecialedition/mods/67996)                     |  ✔️  |  ✔️  | ❌   |
