@@ -16,6 +16,7 @@ You can learn more about using CommonLibSSE NG by viewing the source code and te
 | Catalyst                                                                                      |  ✔️  |  ✔️  | ✔️   |
 | [Chocolate Poise](https://www.nexusmods.com/skyrimspecialedition/mods/70478)                  |  ✔️  |  ✔️  | ❌   |
 | [Crash Logger SSE VR](https://www.nexusmods.com/skyrimspecialedition/mods/59818)              |  ✔️  |  ✔️  | ✔️   |
+| Dynamic Action Framework NG [GitHub](https://github.com/jarari/DynamicKeyActionFramework) [NexusMods](https://www.nexusmods.com/skyrimspecialedition/mods/87706)     | ✔️ | ✔️ | ❔ |
 | [Experience](https://www.nexusmods.com/skyrimspecialedition/mods/17751/)                      |  ✔️  |  ✔️  | ✔️   |
 | [Fully Dynamic Game Engine](https://gitlab.com/colorglass/fully-dynamic-game-engine)          |  ✔️  |  ✔️  | ✔️   |
 | [IFrame Generator](https://www.nexusmods.com/skyrimspecialedition/mods/72878)                 |  ✔️  |  ✔️  | ❌   |
